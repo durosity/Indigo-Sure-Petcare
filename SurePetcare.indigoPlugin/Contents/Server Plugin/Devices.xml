@@ -1,0 +1,420 @@
+<?xml version="1.0"?>
+<Devices>
+    <!-- Account Device for Login Credentials -->
+    <Device type="custom" id="accountDevice">
+        <Name>Sure Petcare Account</Name>
+        <ConfigUI>
+            <Field id="email" type="textfield">
+                <Label>Email:</Label>
+            </Field>
+            <Field id="password" type="textfield" secure="true">
+                <Label>Password:</Label>
+            </Field>
+            <Field id="instructions" type="label">
+                <Label>Enter your Sure Petcare account credentials. These will be used to connect to the Sure Petcare API.</Label>
+            </Field>
+        </ConfigUI>
+        <States>
+            <State id="authenticated">
+                <ValueType>Boolean</ValueType>
+                <TriggerLabel>Authentication Status</TriggerLabel>
+                <ControlPageLabel>Authenticated</ControlPageLabel>
+            </State>
+        </States>
+    </Device>
+
+    <!-- Hub Device -->
+    <Device type="dimmer" id="hubDevice">
+        <Name>Sure Petcare Hub</Name>
+        <ConfigUI>
+            <Field id="SupportsStatusRequest" type="checkbox" defaultValue="true" hidden="true"/>
+            <Field id="SupportsOnState" type="checkbox" defaultValue="true" hidden="true"/>
+            <Field id="accountDevice" type="menu">
+                <Label>Account Device:</Label>
+                <List class="self" filter="" method="getAccountDeviceList" dynamicReload="true"/>
+            </Field>
+            <Field id="simpleSpacer1" type="label">
+                <Label/>
+            </Field>
+            <Field id="refreshButton" type="button">
+                <Label/>
+                <Title>Refresh Device List</Title>
+                <CallbackMethod>refreshDeviceList</CallbackMethod>
+            </Field>
+            <Field id="simpleSpacer2" type="label">
+                <Label/>
+            </Field>
+            <Field id="hubId" type="menu">
+                <Label>Hub:</Label>
+                <List class="self" filter="hub" method="getDeviceList" dynamicReload="true"/>
+            </Field>
+            <Field id="instructions" type="label" fontSize="small" alignWithControl="true">
+                <Label>Select your Account device above, then click "Refresh Device List" to load your hubs from Sure Petcare.</Label>
+            </Field>
+        </ConfigUI>
+        <States>
+            <State id="online">
+                <ValueType>Boolean</ValueType>
+                <TriggerLabel>Online Status</TriggerLabel>
+                <ControlPageLabel>Online</ControlPageLabel>
+            </State>
+            <State id="ledMode">
+                <ValueType>String</ValueType>
+                <TriggerLabel>LED Mode</TriggerLabel>
+                <ControlPageLabel>LED Mode</ControlPageLabel>
+            </State>
+        </States>
+    </Device>
+
+    <!-- Cat Flap Device (Relay with Lock Behavior) -->
+    <Device type="relay" id="flapDevice">
+        <Name>Sure Microchip Cat Flap</Name>
+        <ConfigUI>
+            <Field id="IsLockSubType" type="checkbox" defaultValue="true" hidden="true" />
+            <Field id="accountDevice" type="menu">
+                <Label>Account Device:</Label>
+                <List class="self" filter="" method="getAccountDeviceList" dynamicReload="true"/>
+            </Field>
+            <Field id="simpleSpacer1" type="label">
+                <Label/>
+            </Field>
+            <Field id="refreshButton" type="button">
+                <Label/>
+                <Title>Refresh Device List</Title>
+                <CallbackMethod>refreshDeviceList</CallbackMethod>
+            </Field>
+            <Field id="simpleSpacer2" type="label">
+                <Label/>
+            </Field>
+            <Field id="flapId" type="menu">
+                <Label>Cat Flap:</Label>
+                <List class="self" filter="flap" method="getDeviceList" dynamicReload="true"/>
+            </Field>
+            <Field id="instructions" type="label" fontSize="small" alignWithControl="true">
+                <Label>Select your Account device above, then click "Refresh Device List" to load your cat flaps from Sure Petcare.</Label>
+            </Field>
+            <Field id="separator1" type="separator"/>
+            <Field id="lockUnlockHeader" type="label">
+                <Label>Lock/Unlock Button Mapping:</Label>
+            </Field>
+            <Field id="lockModeForUnlock" type="menu" defaultValue="0">
+                <Label>Unlock Button Mode:</Label>
+                <List>
+                    <Option value="0">Unlocked (Both Ways)</Option>
+                    <Option value="1">Locked In Only (Can Enter, Not Exit)</Option>
+                    <Option value="2">Locked Out Only (Can Exit, Not Enter)</Option>
+                    <Option value="3">Locked Both Ways</Option>
+                </List>
+            </Field>
+            <Field id="lockModeForLock" type="menu" defaultValue="1">
+                <Label>Lock Button Mode:</Label>
+                <List>
+                    <Option value="0">Unlocked (Both Ways)</Option>
+                    <Option value="1">Locked In Only (Can Enter, Not Exit)</Option>
+                    <Option value="2">Locked Out Only (Can Exit, Not Enter)</Option>
+                    <Option value="3">Locked Both Ways</Option>
+                </List>
+            </Field>
+            <Field id="lockUnlockInstructions" type="label" fontSize="small" alignWithControl="true">
+                <Label>Configure what the Lock and Unlock buttons do. Default: Unlock = Both Ways (0), Lock = In Only (1).</Label>
+            </Field>
+        </ConfigUI>
+        <States>
+            <State id="lockMode">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Lock Mode</TriggerLabel>
+                <ControlPageLabel>Lock Mode</ControlPageLabel>
+            </State>
+            <State id="lockModeText">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Lock Mode (Text)</TriggerLabel>
+                <ControlPageLabel>Lock Mode Text</ControlPageLabel>
+            </State>
+            <State id="online">
+                <ValueType>Boolean</ValueType>
+                <TriggerLabel>Online Status</TriggerLabel>
+                <ControlPageLabel>Online</ControlPageLabel>
+            </State>
+            <State id="batteryLevel">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Battery Level</TriggerLabel>
+                <ControlPageLabel>Battery %</ControlPageLabel>
+            </State>
+            <State id="signalStrength">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Signal Strength</TriggerLabel>
+                <ControlPageLabel>Signal</ControlPageLabel>
+            </State>
+            <State id="pendingChange">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Pending Change</TriggerLabel>
+                <ControlPageLabel>Pending Change</ControlPageLabel>
+            </State>
+            <State id="pendingChangeState">
+                <ValueType>Boolean</ValueType>
+                <TriggerLabel>Pending Change (True/False)</TriggerLabel>
+                <ControlPageLabel>Pending Change State</ControlPageLabel>
+            </State>
+        </States>
+        <UiDisplayStateId>lockMode</UiDisplayStateId>
+    </Device>
+
+    <!-- Pet Device (Relay with Lock Behavior) -->
+    <Device type="relay" id="petDevice">
+        <Name>Sure Petcare Indoor Only</Name>
+        <ConfigUI>
+            <Field id="IsLockSubType" type="checkbox" defaultValue="true" hidden="true" />
+            <Field id="accountDevice" type="menu">
+                <Label>Account Device:</Label>
+                <List class="self" filter="" method="getAccountDeviceList" dynamicReload="true"/>
+            </Field>
+            <Field id="simpleSpacer1" type="label">
+                <Label/>
+            </Field>
+            <Field id="refreshButton" type="button">
+                <Label/>
+                <Title>Refresh Device List</Title>
+                <CallbackMethod>refreshDeviceList</CallbackMethod>
+            </Field>
+            <Field id="simpleSpacer2" type="label">
+                <Label/>
+            </Field>
+            <Field id="petId" type="menu">
+                <Label>Pet:</Label>
+                <List class="self" filter="pet" method="getPetList" dynamicReload="true"/>
+            </Field>
+            <Field id="instructions" type="label" fontSize="small" alignWithControl="true">
+                <Label>Select your Account device above, then click "Refresh Device List" to load your pets from Sure Petcare.</Label>
+            </Field>
+        </ConfigUI>
+        <States>
+            <State id="location">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Location (Numeric)</TriggerLabel>
+                <ControlPageLabel>Location</ControlPageLabel>
+            </State>
+            <State id="locationText">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Location (Text)</TriggerLabel>
+                <ControlPageLabel>Location</ControlPageLabel>
+            </State>
+            <State id="indoorOnly">
+                <ValueType>Boolean</ValueType>
+                <TriggerLabel>Indoor Only Status</TriggerLabel>
+                <ControlPageLabel>Indoor Only</ControlPageLabel>
+            </State>
+            <State id="lastSeen">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Seen (ISO Time)</TriggerLabel>
+                <ControlPageLabel>Last Seen</ControlPageLabel>
+            </State>
+            <State id="lastSeenTime">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Seen Time</TriggerLabel>
+                <ControlPageLabel>Time</ControlPageLabel>
+            </State>
+            <State id="lastSeenDay">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Seen Day</TriggerLabel>
+                <ControlPageLabel>Day</ControlPageLabel>
+            </State>
+            <State id="pendingChange">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Pending Change</TriggerLabel>
+                <ControlPageLabel>Pending Change</ControlPageLabel>
+            </State>
+            <State id="pendingChangeState">
+                <ValueType>Boolean</ValueType>
+                <TriggerLabel>Pending Change (True/False)</TriggerLabel>
+                <ControlPageLabel>Pending Change State</ControlPageLabel>
+            </State>
+        </States>
+        <UiDisplayStateId>indoorOnly</UiDisplayStateId>
+    </Device>
+
+    <!-- Pet Home device: relay, on = at home (inside), off = away (outside).
+         Created automatically for each Pet device and linked to it. -->
+    <Device type="relay" id="petHomeDevice">
+        <Name>Sure Petcare Location</Name>
+        <ConfigUI>
+            <Field id="SupportsStatusRequest" type="checkbox" defaultValue="true" hidden="true"/>
+            <Field id="accountDevice" type="menu">
+                <Label>Account Device:</Label>
+                <List class="self" filter="" method="getAccountDeviceList" dynamicReload="true"/>
+            </Field>
+            <Field id="simpleSpacer1" type="label">
+                <Label/>
+            </Field>
+            <Field id="refreshButton" type="button">
+                <Label/>
+                <Title>Refresh Device List</Title>
+                <CallbackMethod>refreshDeviceList</CallbackMethod>
+            </Field>
+            <Field id="simpleSpacer2" type="label">
+                <Label/>
+            </Field>
+            <Field id="petId" type="menu">
+                <Label>Pet:</Label>
+                <List class="self" filter="pet" method="getPetList" dynamicReload="true"/>
+            </Field>
+            <Field id="instructions" type="label" fontSize="small" alignWithControl="true">
+                <Label>On = the pet is at home (inside), Off = away (outside). Turning it on or off sets the pet's location in Sure Petcare. This device is created automatically for each Pet device.</Label>
+            </Field>
+        </ConfigUI>
+        <States>
+            <State id="StatusText">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Status Text</TriggerLabel>
+                <ControlPageLabel>Status</ControlPageLabel>
+            </State>
+            <State id="StatusTime">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Status Time</TriggerLabel>
+                <ControlPageLabel>Status Time</ControlPageLabel>
+            </State>
+            <State id="StatusDay">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Status Day</TriggerLabel>
+                <ControlPageLabel>Status Day</ControlPageLabel>
+            </State>
+        </States>
+    </Device>
+
+    <!-- Pet Feeder Connect (sensor: value = total food weight in grams) -->
+    <Device type="sensor" id="feederDevice">
+        <Name>Sure Pet Feeder</Name>
+        <ConfigUI>
+            <Field id="SupportsSensorValue" type="checkbox" defaultValue="true" hidden="true"/>
+            <Field id="SupportsOnState" type="checkbox" defaultValue="false" hidden="true"/>
+            <Field id="SupportsStatusRequest" type="checkbox" defaultValue="true" hidden="true"/>
+            <Field id="accountDevice" type="menu">
+                <Label>Account Device:</Label>
+                <List class="self" filter="" method="getAccountDeviceList" dynamicReload="true"/>
+            </Field>
+            <Field id="simpleSpacer1" type="label">
+                <Label/>
+            </Field>
+            <Field id="refreshButton" type="button">
+                <Label/>
+                <Title>Refresh Device List</Title>
+                <CallbackMethod>refreshDeviceList</CallbackMethod>
+            </Field>
+            <Field id="simpleSpacer2" type="label">
+                <Label/>
+            </Field>
+            <Field id="feederId" type="menu">
+                <Label>Feeder:</Label>
+                <List class="self" filter="feeder" method="getDeviceList" dynamicReload="true"/>
+            </Field>
+            <Field id="instructions" type="label" fontSize="small" alignWithControl="true">
+                <Label>Select your Account device above, then click "Refresh Device List" to load your feeders from Sure Petcare.</Label>
+            </Field>
+        </ConfigUI>
+        <States>
+            <State id="online">
+                <ValueType>Boolean</ValueType>
+                <TriggerLabel>Online Status</TriggerLabel>
+                <ControlPageLabel>Online</ControlPageLabel>
+            </State>
+            <State id="batteryLevel">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Battery Level</TriggerLabel>
+                <ControlPageLabel>Battery %</ControlPageLabel>
+            </State>
+            <State id="signalStrength">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Signal Strength</TriggerLabel>
+                <ControlPageLabel>Signal</ControlPageLabel>
+            </State>
+            <State id="bowlCount">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Bowl Count</TriggerLabel>
+                <ControlPageLabel>Bowls</ControlPageLabel>
+            </State>
+            <State id="totalWeight">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Total Food Weight (g)</TriggerLabel>
+                <ControlPageLabel>Total Weight (g)</ControlPageLabel>
+            </State>
+            <State id="bowl1Weight">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Bowl 1 Weight (g)</TriggerLabel>
+                <ControlPageLabel>Bowl 1 (g)</ControlPageLabel>
+            </State>
+            <State id="bowl1Change">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Bowl 1 Last Change (g)</TriggerLabel>
+                <ControlPageLabel>Bowl 1 Change (g)</ControlPageLabel>
+            </State>
+            <State id="bowl2Weight">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Bowl 2 Weight (g)</TriggerLabel>
+                <ControlPageLabel>Bowl 2 (g)</ControlPageLabel>
+            </State>
+            <State id="bowl2Change">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Bowl 2 Last Change (g)</TriggerLabel>
+                <ControlPageLabel>Bowl 2 Change (g)</ControlPageLabel>
+            </State>
+        </States>
+    </Device>
+
+    <!-- Felaqua Connect water bowl (sensor: value = water remaining in ml) -->
+    <Device type="sensor" id="felaquaDevice">
+        <Name>Sure Felaqua Water Bowl</Name>
+        <ConfigUI>
+            <Field id="SupportsSensorValue" type="checkbox" defaultValue="true" hidden="true"/>
+            <Field id="SupportsOnState" type="checkbox" defaultValue="false" hidden="true"/>
+            <Field id="SupportsStatusRequest" type="checkbox" defaultValue="true" hidden="true"/>
+            <Field id="accountDevice" type="menu">
+                <Label>Account Device:</Label>
+                <List class="self" filter="" method="getAccountDeviceList" dynamicReload="true"/>
+            </Field>
+            <Field id="simpleSpacer1" type="label">
+                <Label/>
+            </Field>
+            <Field id="refreshButton" type="button">
+                <Label/>
+                <Title>Refresh Device List</Title>
+                <CallbackMethod>refreshDeviceList</CallbackMethod>
+            </Field>
+            <Field id="simpleSpacer2" type="label">
+                <Label/>
+            </Field>
+            <Field id="felaquaId" type="menu">
+                <Label>Felaqua:</Label>
+                <List class="self" filter="felaqua" method="getDeviceList" dynamicReload="true"/>
+            </Field>
+            <Field id="instructions" type="label" fontSize="small" alignWithControl="true">
+                <Label>Select your Account device above, then click "Refresh Device List" to load your Felaqua bowls from Sure Petcare.</Label>
+            </Field>
+        </ConfigUI>
+        <States>
+            <State id="online">
+                <ValueType>Boolean</ValueType>
+                <TriggerLabel>Online Status</TriggerLabel>
+                <ControlPageLabel>Online</ControlPageLabel>
+            </State>
+            <State id="batteryLevel">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Battery Level</TriggerLabel>
+                <ControlPageLabel>Battery %</ControlPageLabel>
+            </State>
+            <State id="signalStrength">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Signal Strength</TriggerLabel>
+                <ControlPageLabel>Signal</ControlPageLabel>
+            </State>
+            <State id="waterRemaining">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Water Remaining (ml)</TriggerLabel>
+                <ControlPageLabel>Water Remaining (ml)</ControlPageLabel>
+            </State>
+            <State id="waterChange">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Last Water Change (ml)</TriggerLabel>
+                <ControlPageLabel>Last Change (ml)</ControlPageLabel>
+            </State>
+        </States>
+    </Device>
+</Devices>

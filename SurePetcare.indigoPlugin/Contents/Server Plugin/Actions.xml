@@ -1,0 +1,110 @@
+<?xml version="1.0"?>
+<Actions>
+    <!-- Hub Actions -->
+    <Action id="setHubLedBrightness" deviceFilter="self.hubDevice">
+        <Name>Set Hub LED Brightness</Name>
+        <CallbackMethod>set_hub_led_brightness</CallbackMethod>
+        <ConfigUI>
+            <Field id="brightness" type="menu" defaultValue="4">
+                <Label>LED Brightness:</Label>
+                <List>
+                    <Option value="0">Off</Option>
+                    <Option value="4">Dim</Option>
+                    <Option value="1">Bright</Option>
+                </List>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <!-- Cat Flap Actions -->
+    <Action id="setFlapLockMode" deviceFilter="self.flapDevice">
+        <Name>Set Cat Flap Lock Mode</Name>
+        <CallbackMethod>set_flap_lock_mode_action</CallbackMethod>
+        <ConfigUI>
+            <Field id="lockMode" type="menu" defaultValue="0">
+                <Label>Lock Mode:</Label>
+                <List>
+                    <Option value="0">Unlocked (Both Ways)</Option>
+                    <Option value="1">Locked In Only (Can Enter, Not Exit)</Option>
+                    <Option value="2">Locked Out Only (Can Exit, Not Enter)</Option>
+                    <Option value="3">Locked Both Ways</Option>
+                </List>
+            </Field>
+            <Field id="instructions" type="label">
+                <Label>Select the lock mode for the cat flap. "Locked Out Only" prevents cats from going outside but allows them to come back in.</Label>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <!-- Pet Location Actions -->
+    <Action id="setPetLocationInside" deviceFilter="self.petDevice">
+        <Name>Set Pet Location: Inside</Name>
+        <CallbackMethod>set_pet_location_inside</CallbackMethod>
+        <ConfigUI>
+            <Field id="instructions" type="label">
+                <Label>Manually set the pet's current location to Inside.</Label>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <Action id="setPetLocationOutside" deviceFilter="self.petDevice">
+        <Name>Set Pet Location: Outside</Name>
+        <CallbackMethod>set_pet_location_outside</CallbackMethod>
+        <ConfigUI>
+            <Field id="instructions" type="label">
+                <Label>Manually set the pet's current location to Outside.</Label>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <Action id="togglePetLocation" deviceFilter="self.petDevice">
+        <Name>Set Pet Location: Toggle</Name>
+        <CallbackMethod>toggle_pet_location</CallbackMethod>
+        <ConfigUI>
+            <Field id="instructions" type="label">
+                <Label>Toggle the pet's location between Inside and Outside.</Label>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <!-- Pet Indoor/Outdoor Control Actions -->
+    <Action id="setPetIndoorOnly" deviceFilter="self.petDevice">
+        <Name>Set Pet Allow Indoor Only</Name>
+        <CallbackMethod>set_pet_indoor_only_action</CallbackMethod>
+        <ConfigUI>
+            <Field id="instructions" type="label">
+                <Label>Restrict this pet to indoor only (locked state).</Label>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <Action id="allowPetOutside" deviceFilter="self.petDevice">
+        <Name>Set Pet Allow Outdoor</Name>
+        <CallbackMethod>allow_pet_outside_action</CallbackMethod>
+        <ConfigUI>
+            <Field id="instructions" type="label">
+                <Label>Allow this pet to go outside (unlocked state).</Label>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <Action id="togglePetIndoorOutdoor" deviceFilter="self.petDevice">
+        <Name>Set Pet Allow Toggle</Name>
+        <CallbackMethod>toggle_pet_indoor_outdoor</CallbackMethod>
+        <ConfigUI>
+            <Field id="instructions" type="label">
+                <Label>Toggle between indoor only and allow outdoor.</Label>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <!-- General -->
+    <Action id="clearPendingChanges">
+        <Name>Clear Pending Changes</Name>
+        <CallbackMethod>clear_pending_changes_action</CallbackMethod>
+    </Action>
+    <Action id="refreshNow">
+        <Name>Refresh Sure Petcare Now</Name>
+        <CallbackMethod>refresh_now_action</CallbackMethod>
+    </Action>
+</Actions>

@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<PluginConfig>
+    <Field id="updateFrequency" type="textfield" defaultValue="60">
+        <Label>Update Frequency (seconds):</Label>
+    </Field>
+    <Field id="showDebugInfo" type="checkbox" defaultValue="false">
+        <Label>Enable debug logging:</Label>
+        <Description>Show detailed debug information in the Indigo log</Description>
+    </Field>
+    <Field id="instructions" type="label">
+        <Label>This plugin interfaces with Sure Petcare devices using the SurePy library.
+
+Dependencies install automatically (Indigo 2024.2.0+) - the first start can take a minute or two.
+
+Create an Account device with your Sure Petcare credentials, then create Hub, Cat Flap, Pet, Feeder and Felaqua devices as needed.</Label>
+    </Field>
+    <Field id="space1" type="label">
+        <Label> </Label>
+    </Field>
+    <Field id="features" type="label" fontSize="small">
+        <Label>Features:
+• Hub: monitor status and control LED brightness
+• Cat Flap: lock/unlock with multiple modes (unlocked, locked in, locked out, locked both ways), battery and signal
+• Pets: track location (inside/outside), set indoor only restrictions, manually set location
+• Pet Feeder: bowl weights and food eaten
+• Felaqua: water remaining and last change</Label>
+    </Field>
+</PluginConfig>

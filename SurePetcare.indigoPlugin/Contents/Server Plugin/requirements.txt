@@ -1,0 +1,13 @@
+# Sure Petcare plugin dependencies.
+# Indigo (Server API 3.4+) installs these automatically into Contents/Packages.
+#
+# Only surepy is listed on purpose: it declares its own dependencies (aiohttp,
+# click, rich, ...), so they are not pinned here.
+#
+# surepy 0.10.0 and later require Python >= 3.14.2 (they use PEP 758 syntax that
+# is a SyntaxError on 3.13). Indigo 2025.2 ships Python 3.13, so for now we use
+# the last surepy commit that still supports it - the one this plugin has been
+# running on. Once Indigo moves to Python 3.14, the second line takes over
+# automatically and installs the official release from PyPI.
+surepy @ git+https://github.com/benleb/surepy.git@e7bcca972e77fab10f3b5fbfbed0dbfe4bffbf37 ; python_version < "3.14"
+surepy>=0.10.0 ; python_version >= "3.14"
