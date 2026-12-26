@@ -29,7 +29,7 @@ Control your Sure Petcare devices (cat flaps, hubs, pets, feeders and Felaqua wa
 
 ### Hub
 - Monitor online status
-- Control LED brightness (0-5)
+- Control LED brightness (Off / Dim / Bright)
 
 ### Cat Flap
 - Lock/unlock with 4 modes (curfew mode is shown too)
@@ -40,8 +40,7 @@ Control your Sure Petcare devices (cat flaps, hubs, pets, feeders and Felaqua wa
 - Track location (inside/outside)
 - Set indoor-only restrictions
 - Manual location control
-- A linked "Home" relay device per pet (on = home, off = away), created automatically
-- A linked "Home" relay device per pet (on = home, off = away), created automatically
+- A linked Location relay device per pet (on = home, off = away), created automatically, with `StatusText` ("In at 09:15", "Out yesterday at 22:10")
 - Integrates as Indigo lock device
 
 ### Pet Feeder and Felaqua
@@ -76,7 +75,7 @@ Control your Sure Petcare devices (cat flaps, hubs, pets, feeders and Felaqua wa
 
 ## 📝 Version
 
-Current version: **2.0.9** (Requires Indigo 2024.2.0+)
+Current version: **2.0.10** (Requires Indigo 2024.2.0+)
 
 ## 📦 About the SurePy version
 
@@ -86,6 +85,7 @@ switches to the PyPI release on 3.14+ by itself. See [CHANGELOG](Docs/CHANGELOG.
 
 ## 🔗 Links
 
+- GitHub: https://github.com/durosity/Indigo-Sure-Petcare
 - SurePy Library: https://github.com/benleb/surepy
 - Sure Petcare: https://www.surepetcare.com
 

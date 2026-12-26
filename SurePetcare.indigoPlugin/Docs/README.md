@@ -15,7 +15,7 @@ This plugin enables control of Sure Petcare devices (cat flaps, hubs, and pets) 
 
 #### Hub
 - Monitor online status
-- View and set LED brightness (0-5)
+- View and set LED brightness (Off / Dim / Bright)
 
 #### Cat Flap
 - View online status
@@ -98,7 +98,7 @@ The pet device appears as a lock in Indigo:
 
 **Set LED Brightness**
 - Action: "Set Hub LED Brightness"
-- Options: Off, Low (1-5), High
+- Options: Off, Dim, Bright
 
 ### Cat Flap Actions
 
@@ -163,10 +163,7 @@ All devices expose their states which can be used in triggers and conditions:
 - `pendingChange` - String, set while a change is waiting for a flap to come online
 - `pendingChangeState` - Boolean, true while a change is waiting
 
-#### Pet Home Device States
-- `onOffState` - Boolean (true = at home / Inside, false = away / Outside). Turn on/off to set the pet's location.
-
-#### Pet Home Device (relay)
+#### Location Device States (relay, formerly "Pet Home")
 - `onOffState` - Boolean (true = at home / Inside, false = away / Outside). Turning it on or off sets the pet's location.
 - `StatusText` - e.g. "In at 09:15", "Out yesterday at 22:10", "Out on Monday at 22:10", "Out on 31/01/2026 at 12:30"
 - `StatusTime` - time (HH:MM) they last went in/out
@@ -206,7 +203,7 @@ Actions:
 ```
 Trigger: Time is 11:00 PM
 Actions:
-  - Set Hub LED Brightness to "Low (1)"
+  - Set Hub LED Brightness to "Dim"
 ```
 
 ### Example 4: Lock pet indoors when away

@@ -40,7 +40,7 @@ Conditions: None
 Actions:
   - Execute Action: "Set Hub LED Brightness"
   - Device: [Your Hub Device]
-  - Brightness: Low (1)
+  - Brightness: Dim
 ```
 
 **Schedule 2: Restore Brightness**
@@ -51,7 +51,7 @@ Conditions: None
 Actions:
   - Execute Action: "Set Hub LED Brightness"
   - Device: [Your Hub Device]
-  - Brightness: Medium-High (4)
+  - Brightness: Bright
 ```
 
 ### 3. Pet Location Alerts
@@ -190,7 +190,7 @@ Actions:
   - Send Push Notification
   - Execute Action: "Set Hub LED Brightness"
     - Device: [Your Hub Device]
-    - Brightness: High (5) [to help locate hub/flap]
+    - Brightness: Bright [to help locate hub/flap]
 ```
 
 ### 8. Multi-Pet Management
@@ -224,7 +224,7 @@ Actions:
   - Send Notification: "[Cat Name] is still outside at 11 PM"
   - Execute Action: "Set Hub LED Brightness"
     - Device: [Your Hub Device]
-    - Brightness: High (5)
+    - Brightness: Bright
 ```
 
 ## Complex Python Script Examples
@@ -310,7 +310,7 @@ Name: Quick Pet Lockdown
 Actions:
   - Set all cat flaps to "Locked Out Only"
   - Set all pets to "Indoor Only"
-  - Set hub LEDs to High (visibility)
+  - Set hub LEDs to Bright (visibility)
 ```
 
 ### Morning Routine
@@ -319,7 +319,7 @@ Name: Morning Pet Routine
 Actions:
   - Unlock all cat flaps
   - Allow all pets outside
-  - Set hub LEDs to Medium
+  - Set hub LEDs to Bright
 ```
 
 ### Away Mode
@@ -328,7 +328,7 @@ Name: Away Mode - Pets
 Actions:
   - Lock all cat flaps (Locked Out Only)
   - Set all pets to Indoor Only
-  - Dim hub LEDs to Low
+  - Set hub LEDs to Dim
 ```
 
 ## Voice Control Integration

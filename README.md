@@ -4,7 +4,7 @@ An [Indigo Domotics](https://www.indigodomo.com/) plugin for monitoring and cont
 
 Built and maintained by [Durosity](https://github.com/durosity).
 
-**Current version: 2.0.9** — see the [Changelog](SurePetcare.indigoPlugin/Docs/CHANGELOG.md).
+**Current version: 2.0.10** — see the [Changelog](SurePetcare.indigoPlugin/Docs/CHANGELOG.md).
 
 ## Features
 

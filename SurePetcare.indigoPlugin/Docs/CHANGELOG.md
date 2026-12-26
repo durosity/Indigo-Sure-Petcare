@@ -2,6 +2,18 @@
 
 All notable changes to the Sure Petcare Plugin for Indigo will be documented in this file.
 
+## [2.0.10] - 2026-12-26
+
+### Fixed
+- Plugin info pointed at the wrong GitHub repository; it now links to
+  https://github.com/durosity/Indigo-Sure-Petcare
+- Documentation: hub LED brightness described as Off / Dim / Bright (it was
+  still described as 0-5), example automations updated to match, a duplicated
+  feature line removed from the README, the Location device states section
+  tidied up, and a duplicated 2.0.3 changelog entry merged.
+
+No code changes.
+
 ## [2.0.9] - 2026-10-30
 
 ### Added
@@ -65,24 +77,6 @@ All notable changes to the Sure Petcare Plugin for Indigo will be documented in 
 - When "indoor only" is not applied, the error now includes the request status
   Sure Petcare returned and says the change has not been applied yet (probably
   waiting for an offline flap), rather than suggesting the send failed.
-
-## [2.0.3] - 2026-10-12
-
-### Added
-- **Pet Home device.** Each Pet (lock) device now gets a linked relay device,
-  named "<pet device name> Home", created automatically in the same folder
-  (it is created when the Pet device starts, and again if you delete it).
-  On = the pet is at home (Inside), Off = away (Outside). Turning it on or off
-  sets the pet's location in Sure Petcare, and it follows changes made by the
-  flap or the Sure app. The lock device and its location states are unchanged.
-- A warning when you lock or unlock a flap that reports itself offline.
-
-### Fixed
-- **"Set to indoor only" reported success when nothing had changed.** Sure
-  Petcare answering HTTP 200 only means the request was accepted. The plugin
-  now checks the reply and then re-reads the flaps; if the pet's tag still has
-  the old profile it logs an error naming the flap, its profile and whether it
-  is online, instead of a success message.
 
 ## [2.0.3] - 2026-10-12
 
